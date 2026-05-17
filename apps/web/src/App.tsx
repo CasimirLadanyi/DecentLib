@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import type { NewBookInput, SharedBook } from '@decentlib/shared-types'
 import { SectionCard } from '@decentlib/shared-ui'
 import { matchesBookQuery } from '@decentlib/utils'
-import './index.css'
 
 type Barcode = { rawValue?: string }
 type BarcodeDetectorInstance = { detect: (source: ImageBitmapSource) => Promise<Barcode[]> }
@@ -186,7 +185,7 @@ function App() {
     }
   }
 
-  const addBook = (event: React.FormEvent<HTMLFormElement>) => {
+  const addBook = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     if (!form.title || !form.author || !form.isbn || !form.homeLocation) {
